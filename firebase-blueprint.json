@@ -1,0 +1,235 @@
+{
+  "entities": {
+    "Member": {
+      "title": "Member",
+      "description": "Official SPI IT Club member and committee profile (non-PII fields).",
+      "type": "object",
+      "properties": {
+        "memberId": { "type": "string", "description": "Club ID code e.g. SPI-2026-001" },
+        "name": { "type": "string" },
+        "nameBn": { "type": "string" },
+        "role": { "type": "string", "enum": ["member", "committee_admin", "super_admin"] },
+        "position": { "type": "string" },
+        "session": { "type": "string" },
+        "department": { "type": "string" },
+        "semester": { "type": "string" },
+        "bio": { "type": "string" },
+        "courses": { "type": "array" },
+        "status": { "type": "string", "enum": ["pending", "active", "alumni"] },
+        "photoUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["memberId", "name", "role", "position", "session", "department", "semester", "status", "createdAt", "updatedAt"]
+    },
+    "MemberPrivate": {
+      "title": "MemberPrivate",
+      "description": "Private PII fields isolated to the owner and super admins.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "boardRoll": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["email", "updatedAt"]
+    },
+    "PublicVerify": {
+      "title": "PublicVerify",
+      "description": "Non-sensitive QR verification snapshot.",
+      "type": "object",
+      "properties": {
+        "memberId": { "type": "string" },
+        "name": { "type": "string" },
+        "position": { "type": "string" },
+        "session": { "type": "string" },
+        "department": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "active", "alumni"] },
+        "photoUrl": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["memberId", "name", "position", "session", "department", "status", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Real-time group channel or 1:1 direct message room.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["group", "dm"] },
+        "roomScope": { "type": "string", "enum": ["announcements", "general", "course", "exec", "dm"] },
+        "name": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "adminsOnly": { "type": "boolean" },
+        "participants": { "type": "array" },
+        "lastMessage": { "type": "string" },
+        "lastSenderName": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "roomScope", "name", "adminsOnly", "participants", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a conversation with denormalized scope for zero-lookup rules.",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderPosition": { "type": "string" },
+        "roomScope": { "type": "string", "enum": ["announcements", "general", "course", "exec", "dm"] },
+        "participants": { "type": "array" },
+        "text": { "type": "string" },
+        "code": { "type": "string" },
+        "replySender": { "type": "string" },
+        "replyText": { "type": "string" },
+        "reactions": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "senderName", "senderPosition", "roomScope", "participants", "text", "createdAt"]
+    },
+    "Notice": {
+      "title": "Notice",
+      "description": "Official club announcement or policy notice.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "body": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "dateLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "pinned", "body", "authorUid", "authorName", "dateLabel", "createdAt", "updatedAt"]
+    },
+    "ResourceItem": {
+      "title": "ResourceItem",
+      "description": "Curated course learning resource link.",
+      "type": "object",
+      "properties": {
+        "course": { "type": "string" },
+        "title": { "type": "string" },
+        "resourceType": { "type": "string" },
+        "url": { "type": "string" },
+        "addedByUid": { "type": "string" },
+        "addedByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["course", "title", "resourceType", "url", "addedByUid", "addedByName", "createdAt", "updatedAt"]
+    },
+    "AttendanceSession": {
+      "title": "AttendanceSession",
+      "description": "Attendance sheet for a single club class session.",
+      "type": "object",
+      "properties": {
+        "dateLabel": { "type": "string" },
+        "course": { "type": "string" },
+        "records": { "type": "object" },
+        "takenByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateLabel", "course", "records", "takenByUid", "createdAt", "updatedAt"]
+    },
+    "FundTransaction": {
+      "title": "FundTransaction",
+      "description": "Club treasury income or expense ledger entry.",
+      "type": "object",
+      "properties": {
+        "dateLabel": { "type": "string" },
+        "txType": { "type": "string", "enum": ["income", "expense"] },
+        "category": { "type": "string" },
+        "amount": { "type": "integer" },
+        "note": { "type": "string" },
+        "addedByUid": { "type": "string" },
+        "addedByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["dateLabel", "txType", "category", "amount", "addedByUid", "addedByName", "createdAt", "updatedAt"]
+    },
+    "HeroSlide": {
+      "title": "HeroSlide",
+      "description": "Admin-managed hero banner slide.",
+      "type": "object",
+      "properties": {
+        "tag": { "type": "string" },
+        "themeKey": { "type": "string" },
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "cta": { "type": "string" },
+        "actionKey": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "visible": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tag", "themeKey", "title", "body", "sortOrder", "visible", "createdAt", "updatedAt"]
+    },
+    "ReportItem": {
+      "title": "ReportItem",
+      "description": "User-submitted chat message moderation report.",
+      "type": "object",
+      "properties": {
+        "chatId": { "type": "string" },
+        "msgId": { "type": "string" },
+        "roomName": { "type": "string" },
+        "excerpt": { "type": "string" },
+        "reportedByUid": { "type": "string" },
+        "reportedByName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["chatId", "msgId", "roomName", "excerpt", "reportedByUid", "reportedByName", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable administrative action log.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string" },
+        "actorName": { "type": "string" },
+        "action": { "type": "string" },
+        "detail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorName", "action", "detail", "createdAt"]
+    },
+    "ClubSettings": {
+      "title": "ClubSettings",
+      "description": "Self-manageable club configuration and feature flags.",
+      "type": "object",
+      "properties": {
+        "clubName": { "type": "string" },
+        "institute": { "type": "string" },
+        "department": { "type": "string" },
+        "currentSession": { "type": "string" },
+        "attendanceThreshold": { "type": "integer" },
+        "chatEnabled": { "type": "boolean" },
+        "signupsOpen": { "type": "boolean" },
+        "fundPublic": { "type": "boolean" },
+        "announcementBanner": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["clubName", "institute", "department", "currentSession", "attendanceThreshold", "chatEnabled", "signupsOpen", "fundPublic", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/members/{uid}": { "schema": { "$ref": "Member" }, "description": "Club member profiles" },
+    "/members/{uid}/private/info": { "schema": { "$ref": "MemberPrivate" }, "description": "Owner/admin-only PII" },
+    "/public_verify/{memberId}": { "schema": { "$ref": "PublicVerify" }, "description": "QR verification snapshots" },
+    "/conversations/{chatId}": { "schema": { "$ref": "Conversation" }, "description": "Group & DM chat rooms" },
+    "/conversations/{chatId}/messages/{msgId}": { "schema": { "$ref": "ChatMessage" }, "description": "Chat messages" },
+    "/notices/{noticeId}": { "schema": { "$ref": "Notice" }, "description": "Club notices" },
+    "/resources/{resId}": { "schema": { "$ref": "ResourceItem" }, "description": "Course resources" },
+    "/attendance/{recordId}": { "schema": { "$ref": "AttendanceSession" }, "description": "Attendance sessions" },
+    "/finance/{txId}": { "schema": { "$ref": "FundTransaction" }, "description": "Club fund ledger" },
+    "/slides/{slideId}": { "schema": { "$ref": "HeroSlide" }, "description": "Custom hero carousel slides" },
+    "/reports/{reportId}": { "schema": { "$ref": "ReportItem" }, "description": "Moderation reports" },
+    "/auditLogs/{logId}": { "schema": { "$ref": "AuditLog" }, "description": "Immutable audit trail" },
+    "/settings/{docId}": { "schema": { "$ref": "ClubSettings" }, "description": "Live club config & feature flags" }
+  }
+}

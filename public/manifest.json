@@ -1,0 +1,53 @@
+{
+  "name": "SPI IT Club — Executive v4.0 Flagship",
+  "short_name": "SPI IT Club",
+  "description": "Official Executive Dashboard, Membership Directory, Real-Time WhatsApp-Style Chat, Attendance & Digital ID PWA for SPI IT Club (Est. 2025, Dept. of CST, Shariatpur Polytechnic Institute). Lead Developer: Salman Sadik Siam.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#030712",
+  "background_color": "#030712",
+  "lang": "en",
+  "categories": ["education", "social", "productivity"],
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Live Chat",
+      "short_name": "Chat",
+      "url": "/#chat",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Digital ID Card",
+      "short_name": "ID Card",
+      "url": "/#club-id",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Club Notices",
+      "short_name": "Notices",
+      "url": "/#club-notices",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

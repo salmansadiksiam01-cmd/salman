@@ -1,0 +1,6 @@
+{
+  "name": "SPI IT Club",
+  "description": "Official Membership, Committee Directory, Real-Time Chat, Attendance, Fund, Digital QR ID & Admin Center for SPI IT Club (Dept. of CST, Shariatpur Polytechnic Institute, Est. 2025).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

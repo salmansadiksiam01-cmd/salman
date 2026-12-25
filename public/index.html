@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#030712" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SPI IT Club v4.0" />
+  <meta name="description" content="Official Executive Dashboard, Membership Directory, Real-Time WhatsApp-Style Chat, Attendance & Digital ID Web App for SPI IT Club (Est. 2025, Dept. of CST, Shariatpur Polytechnic Institute). Lead Developer: Salman Sadik Siam." />
+  
+  <!-- OpenGraph / Social Share Meta Tags -->
+  <meta property="og:title" content="SPI IT Club — Executive v4.0 Flagship" />
+  <meta property="og:description" content="Official Membership, Committee Directory, Live Chat & Digital ID PWA for SPI IT Club (Dept. of CST, Shariatpur Polytechnic Institute)." />
+  <meta property="og:image" content="./assets/logo.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SPI IT Club — Executive v4.0 Flagship" />
+  <meta name="twitter:description" content="Official Membership, Committee Directory, Live Chat & Digital ID PWA for SPI IT Club (Dept. of CST, Shariatpur Polytechnic Institute)." />
+  <meta name="twitter:image" content="./assets/logo.png" />
+
+  <title>SPI IT Club — Executive v4.0 Flagship</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Bengali -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" href="./assets/favicon.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-theme="dark">
+  <!-- ================= v4.0 CINEMATIC SPLASH / LOADING SCREEN ================= -->
+  <div id="splash" class="cinematic-splash" aria-label="Loading SPI IT Club v4.0">
+    <div class="splash-dot-grid"></div>
+    <div class="splash-aurora-glows">
+      <div class="aurora-blob green"></div>
+      <div class="aurora-blob cyan"></div>
+    </div>
+    <div class="splash-emblem-wrap">
+      <div class="orbital-ring gold-ring"></div>
+      <div class="orbital-ring cyan-ring"></div>
+      <div class="splash-core-halo"></div>
+      <img class="splash-logo" data-club-logo src="./assets/logo.png" alt="SPI IT Club Emblem" />
+    </div>
+    <div class="splash-text-group">
+      <h1 class="splash-title">SPI IT CLUB</h1>
+      <p class="splash-sub">DEPT. OF CST • SHARIATPUR POLYTECHNIC INSTITUTE</p>
+      <div class="splash-badge-row">
+        <span class="splash-est-pill">Est. 2025</span>
+        <span class="splash-v4-pill">v4.0 Flagship</span>
+      </div>
+    </div>
+    <div class="splash-progress-box">
+      <div class="splash-bar"><span id="splashBarFill"></span></div>
+      <div class="splash-status-row">
+        <span id="splashStatusText">Initializing secure workspace…</span>
+        <span id="splashPercent">0%</span>
+      </div>
+    </div>
+    <div class="splash-dev-footer">
+      Lead Developer: <strong>Salman Sadik Siam</strong><br />
+      <span>Vice President & Lead Developer (2026–27)</span>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toastContainer" aria-live="polite"></div>
+
+  <!-- Public QR Verification Screen -->
+  <section id="verifyScreen" class="verify-screen hidden"></section>
+
+  <!-- Pending Approval Gate Screen -->
+  <section id="pendingScreen" class="pending-screen hidden"></section>
+
+  <!-- ================= v4.0 GLASSMORPHIC LOGIN / JOIN SCREEN ================= -->
+  <section id="authScreen" class="auth-screen hidden">
+    <div class="auth-aurora-bg">
+      <div class="aurora-blob green" style="top:10%; left:10%;"></div>
+      <div class="aurora-blob cyan" style="bottom:10%; right:10%;"></div>
+    </div>
+    <div class="auth-card frosted-glass">
+      <div class="auth-top-row">
+        <div class="auth-brand">
+          <img data-club-logo src="./assets/logo.png" alt="SPI IT Club" />
+          <div>
+            <h1>SPI IT Club <span class="header-v4-tag">v4.0</span></h1>
+            <p>Dept. of CST • Shariatpur Polytechnic</p>
+          </div>
+        </div>
+        <button type="button" class="lang-toggle-btn" data-action="toggle-lang">EN | বাংলা</button>
+      </div>
+
+      <div id="authModeBanner" class="mode-banner sandbox">
+        <span>⚡</span><span id="authModeText">Local Sandbox Mode — Fully operational</span>
+      </div>
+
+      <div class="seg-tabs" role="tablist">
+        <button class="seg-tab active" data-auth-tab="login">Sign In</button>
+        <button class="seg-tab" data-auth-tab="signup">Join Club</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" class="auth-form-pane">
+        <div class="field">
+          <label for="loginEmail">Email Address</label>
+          <div class="input-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <input id="loginEmail" type="email" autocomplete="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <div class="input-icon-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter password" required />
+            <button type="button" class="pass-eye-btn" data-action="toggle-pass" aria-label="Show Password">👁️</button>
+          </div>
+        </div>
+        <div class="auth-form-row">
+          <button type="button" class="btn-ghost" data-action="open-forgot">Forgot password?</button>
+          <span class="auth-session-tag">Session 2026–27</span>
+        </div>
+        <button class="btn btn-primary btn-block glow-cta" type="submit">
+          <span class="btn-text">Sign In to Executive App</span>
+          <span class="spinner hidden"></span>
+        </button>
+      </form>
+
+      <!-- Sign Up Form -->
+      <form id="signupForm" class="auth-form-pane hidden">
+        <div class="field">
+          <label for="suName">Full Name (English)</label>
+          <input id="suName" type="text" placeholder="e.g. Salman Sadik Siam" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="suDept">Department</label>
+            <select id="suDept">
+              <option value="CST" selected>CST</option>
+              <option value="Civil">Civil</option>
+              <option value="Electrical">Electrical</option>
+              <option value="Electronics">Electronics</option>
+              <option value="RAC">RAC</option>
+              <option value="Mechanical">Mechanical</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="suSemester">Semester</label>
+            <select id="suSemester">
+              <option value="1st">1st</option>
+              <option value="2nd">2nd</option>
+              <option value="3rd">3rd</option>
+              <option value="4th">4th</option>
+              <option value="5th">5th</option>
+              <option value="6th" selected>6th</option>
+              <option value="7th">7th</option>
+              <option value="8th">8th</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="suRoll">Board Roll</label>
+            <input id="suRoll" type="text" inputmode="numeric" placeholder="Optional" />
+          </div>
+          <div class="field">
+            <label for="suPhone">Phone Number</label>
+            <input id="suPhone" type="tel" placeholder="01XXXXXXXXX" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="suEmail">Email Address</label>
+          <input id="suEmail" type="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="suPassword">Password (min 6 chars)</label>
+          <input id="suPassword" type="password" minlength="6" placeholder="Create strong password" required />
+        </div>
+        <div class="auth-security-note">
+          🛡️ <strong>Security Gate:</strong> New registrations start as <em>Pending Approval</em> until verified by Super Admin.
+        </div>
+        <button class="btn btn-gold btn-block glow-cta" type="submit">
+          <span class="btn-text">Submit Membership Request</span>
+          <span class="spinner hidden"></span>
+        </button>
+      </form>
+
+      <!-- Quick Sandbox Demo Role Switcher -->
+      <div id="demoSwitcherBox" class="demo-switcher-section">
+        <div class="demo-switcher-head">
+          <span>Quick Sandbox Test Roles</span>
+          <span class="pill pill-gold">Instant Demo</span>
+        </div>
+        <div class="demo-grid">
+          <button type="button" class="demo-btn" data-demo-uid="u_salman">
+            <strong>Salman Sadik Siam</strong>
+            <span>Vice President • Super Admin</span>
+          </button>
+          <button type="button" class="demo-btn" data-demo-uid="u_kawsar">
+            <strong>Kawsar Ahmed</strong>
+            <span>President • Super Admin</span>
+          </button>
+          <button type="button" class="demo-btn" data-demo-uid="u_mridul">
+            <strong>Mridul Roy</strong>
+            <span>AGS • Committee Admin</span>
+          </button>
+          <button type="button" class="demo-btn" data-demo-uid="u_member">
+            <strong>Demo Student</strong>
+            <span>General Member</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="dev-credit-footer">
+        Lead Developer: <strong>Salman Sadik Siam</strong> (সালমান সাদিক সিয়াম)<br />
+        SPI IT Club v4.0 Flagship • Est. 2025
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= v4.0 MAIN APP SHELL ================= -->
+  <div id="app" class="hidden">
+    <div class="app-layout">
+      <!-- Desktop Sidebar -->
+      <aside class="sidebar" aria-label="Primary Navigation">
+        <div class="sidebar-brand">
+          <img data-club-logo src="./assets/logo.png" alt="SPI IT Club" />
+          <div>
+            <h2>SPI IT Club <span class="header-v4-tag">v4.0</span></h2>
+            <p>Session 2026–27 • CST</p>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <button class="side-item active" data-nav="home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+            Dashboard
+          </button>
+          <button class="side-item" data-nav="directory">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Committee & Members
+          </button>
+          <button class="side-item" data-nav="chat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Live Chat
+            <span class="nav-badge hidden" id="sideUnreadBadge">0</span>
+          </button>
+          <button class="side-item" data-nav="club">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
+            Club Hub & ID
+          </button>
+          <button class="side-item hidden" id="sideAdminBtn" data-nav="admin">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Admin Center
+            <span class="nav-badge hidden" id="sidePendingBadge">0</span>
+          </button>
+        </nav>
+        <div class="sidebar-foot">
+          Built with pride for SPI<br />
+          <strong data-action="open-dev">Salman Sadik Siam</strong><br />
+          <span style="opacity:.7;">v4.0 Flagship • Est. 2025</span>
+        </div>
+      </aside>
+
+      <!-- Main Column -->
+      <div class="main-col">
+        <!-- Top Header Bar with Glowing Cyan v4.0 Pill -->
+        <header class="topbar frosted-glass">
+          <div class="topbar-left">
+            <img class="topbar-logo" data-club-logo data-action="open-dev" src="./assets/logo.png" alt="SPI IT Club" />
+            <div class="topbar-titles">
+              <div class="topbar-title-row">
+                <span class="topbar-title">SPI IT Club</span>
+                <span class="glowing-v4-pill">v4.0</span>
+              </div>
+              <div class="topbar-sub">
+                <span class="status-dot sandbox" id="modeDot"></span>
+                <span id="modeLabel">Sandbox</span>
+                <span class="lang-pill" id="langIndicator">EN</span>
+              </div>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <button class="icon-btn notif-bell-btn" id="notifBellBtn" title="Notification Center" data-action="open-notifs" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              <span class="bell-unread-dot hidden" id="bellUnreadDot">0</span>
+            </button>
+            <button class="icon-btn" title="Toggle Dark/Light Theme" data-action="toggle-theme" aria-label="Toggle Theme">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <button class="icon-btn" title="About Developer" data-action="open-dev" aria-label="About Developer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+            </button>
+            <button class="topbar-avatar" id="topbarAvatar" data-action="open-profile" title="My Profile"></button>
+          </div>
+        </header>
+
+        <!-- Content Scroll Area -->
+        <main class="content-scroll" id="contentScroll">
+          <section class="tab-panel active" id="panel-home"></section>
+          <section class="tab-panel" id="panel-directory"></section>
+          <section class="tab-panel chat-panel" id="panel-chat"></section>
+          <section class="tab-panel" id="panel-club"></section>
+          <section class="tab-panel" id="panel-admin"></section>
+        </main>
+      </div>
+    </div>
+
+    <!-- v4.0 Detached Floating Capsule Bottom Navigation Dock -->
+    <nav class="bottom-nav floating-capsule-dock" id="bottomNav" aria-label="Mobile Navigation">
+      <button class="nav-btn active" data-nav="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-btn" data-nav="directory">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Members</span>
+      </button>
+      <button class="nav-btn" data-nav="chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>Chat</span>
+        <span class="nav-badge hidden" id="navUnreadBadge">0</span>
+      </button>
+      <button class="nav-btn" data-nav="club">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/></svg>
+        <span>Club Hub</span>
+      </button>
+      <button class="nav-btn hidden" id="navAdminBtn" data-nav="admin">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Admin</span>
+        <span class="nav-badge hidden" id="navPendingBadge">0</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Shared Modal & Drawer Root -->
+  <div id="modalRoot" class="hidden"></div>
+  <div id="drawerRoot" class="hidden"></div>
+
+  <!-- App Scripts -->
+  <script src="./config.js"></script>
+  <script src="./js/qr.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

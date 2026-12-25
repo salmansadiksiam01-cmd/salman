@@ -1,0 +1,72 @@
+{
+  "name": "SPI IT Club — Membership & Live Chat",
+  "short_name": "SPI IT Club",
+  "description": "Official Membership, Committee Directory, Messenger-style Live Chat, Attendance, Fund & Digital ID PWA for SPI IT Club (Est. 2025, Dept. of CST, Shariatpur Polytechnic Institute). Developed by Salman Sadik Siam.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#033860",
+  "background_color": "#033860",
+  "lang": "en",
+  "categories": [
+    "education",
+    "social",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Live Chat",
+      "short_name": "Chat",
+      "url": "./index.html#chat",
+      "icons": [
+        {
+          "src": "./assets/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Digital ID Card",
+      "short_name": "ID Card",
+      "url": "./index.html#club-id",
+      "icons": [
+        {
+          "src": "./assets/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Notices",
+      "short_name": "Notices",
+      "url": "./index.html#club-notices",
+      "icons": [
+        {
+          "src": "./assets/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}
